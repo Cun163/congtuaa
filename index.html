@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngủ ngon 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at bottom, #0f2027, #000);
+    font-family: "Comic Sans MS", cursive;
+    color: #ff99cc;
+}
+
+/* 🌙 TRĂNG */
+.moon {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 60px;
+    filter: drop-shadow(0 0 10px white);
+}
+
+/* KHUNG */
+.box {
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    border-radius: 35px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px #ff99cc;
+    border: 3px solid #ff99cc;
+}
+
+/* TAI */
+.ear {
+    width: 60px;
+    height: 60px;
+    background: white;
+    position: absolute;
+    top: -30px;
+    border-radius: 50%;
+    border: 2px solid #ff99cc;
+}
+.ear.left { left: 30px; }
+.ear.right { right: 30px; }
+
+/* NƠ */
+.bow {
+    position: absolute;
+    top: -20px;
+    right: 70px;
+    width: 40px;
+    height: 40px;
+    background: red;
+    border-radius: 50%;
+    box-shadow: 20px 0 red;
+}
+
+/* 👀 MẮT */
+.eye {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 0 10px pink;
+    animation: blinkEye 4s infinite;
+}
+
+.eye.left {
+    top: 40px;
+    left: 60px;
+}
+
+.eye.right {
+    top: 40px;
+    right: 60px;
+}
+
+@keyframes blinkEye {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+/* TEXT */
+#text {
+    font-size: 15px;
+    border-right: 2px solid pink;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%,100% {border-color: transparent;}
+    50% {border-color: pink;}
+}
+
+/* SAO */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle infinite;
+}
+
+@keyframes twinkle {
+    0% {opacity:0;}
+    50% {opacity:1;}
+    100% {opacity:0;}
+}
+
+/* TIM */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: fly 5s linear infinite;
+}
+
+@keyframes fly {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon">🌙</div>
+
+<div class="box">
+
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="bow"></div>
+
+    <!-- 👀 mắt -->
+    <img class="eye left" src="https://sf-static.upanhlaylink.com/img/image_20260507cbe5cf3689df5f9176463081b39d9216.jpg">
+    <img class="eye right" src="https://sf-static.upanhlaylink.com/img/image_20260507cbe5cf3689df5f9176463081b39d9216.jpg">
+
+    <!-- ❌ đã xóa ảnh ở giữa -->
+
+    <h1>3</h1>
+    <div id="text"></div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3">
+</audio>
+
+<script>
+const msg = "Công chúa ba tư ngon giấc 😴 sleep well 🌙✨";
+let i = 0;
+function typing(){
+    if(i < msg.length){
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+    }
+}
+typing();
+
+for(let i=0;i<80;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random()*100 + "vh";
+    star.style.left = Math.random()*100 + "vw";
+    star.style.animationDuration = (Math.random()*2+1)+"s";
+    document.body.appendChild(star);
+}
+
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🙂‍↔️";
+    heart.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
